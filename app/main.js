@@ -93,12 +93,29 @@ async function boot() {
   // ---------- live de verdade (via servidor no Render) ----------
   const conexao = new ConexaoApp(() => prefs.servidor);
   const ultimos = [];
+  let recebidos = 0, estadoLive = { estado: 'desconectado', texto: '' }, msgTimer = null;
+  const badge = $('liveBadge');
+  const escT = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function desenharBadge(msg) {
+    if (!conexao.quer) { badge.classList.add('escondido'); return; }
+    badge.classList.remove('escondido');
+    const cor = { conectado: '🟢', conectando: '🟡', erro: '🔴' }[estadoLive.estado] || '⚪';
+    const txt = estadoLive.estado === 'conectado' ? `Live conectada · ${recebidos} comentário${recebidos === 1 ? '' : 's'}` : estadoLive.texto;
+    badge.innerHTML = `<div class="lbStatus">${cor} ${escT(txt)}</div>` + (msg ? `<div class="lbMsg">💬 ${escT(msg.name)}: ${escT(msg.text)}</div>` : '');
+  }
   conexao.onChat = (ev) => {
+    recebidos++;
     game.onChat(ev);
     ultimos.unshift(ev); if (ultimos.length > 3) ultimos.pop();
     mostrarChat();
+    desenharBadge(ev); clearTimeout(msgTimer); msgTimer = setTimeout(() => desenharBadge(), 4000);
   };
-  conexao.onStatus = (st) => { const el = $('mStatus'); el.className = 'mStatus ' + st.estado; el.textContent = st.texto; };
+  conexao.onStatus = (st) => {
+    estadoLive = st;
+    const el = $('mStatus'); el.className = 'mStatus ' + st.estado;
+    el.textContent = st.estado === 'conectado' ? `${st.texto} (${recebidos} comentários recebidos)` : st.texto;
+    desenharBadge();
+  };
 
   // ---------- menu do aplicativo ----------
   const menu = $('menuApp');

@@ -19,8 +19,8 @@ const log = new Logger(path.join(ROOT, 'logs'));
 const save = new SaveSystem(process.env.DATA_DIR || path.join(ROOT, 'data'), log);
 
 const savedConfig = save.load('config', {}) || {};
-// versão 2: votação mais curta (15 s) — troca os tempos antigos salvos pelos novos
-if ((savedConfig.configVersion || 1) < 2) { delete savedConfig.times; savedConfig.configVersion = 2; }
+// versão 3: volta aos tempos padrão (votação de 30 s) — troca os tempos salvos pelos novos
+if ((savedConfig.configVersion || 1) < 3) { delete savedConfig.times; savedConfig.configVersion = 3; }
 let config = mergeConfig(DEFAULT_CONFIG, savedConfig);
 if (process.env.TIKTOK_USERNAME) config.tiktokUsername = process.env.TIKTOK_USERNAME;
 const ADMIN_KEY = process.env.ADMIN_KEY || '';

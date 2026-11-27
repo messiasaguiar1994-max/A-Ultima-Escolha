@@ -16,8 +16,8 @@ const img = (i) => (i && ((Array.isArray(i.url) ? i.url[0] : typeof i.url === 's
 function usuario(d) {
   const u = d.user || d;
   return {
-    id: String(u.uniqueId || u.userId || u.nickname || 'anonimo').toLowerCase(),
-    nome: u.nickname || u.uniqueId || 'Anônimo',
+    id: String(u.uniqueId || u.displayId || u.userId || u.id || u.nickname || 'anonimo').toLowerCase(),
+    nome: u.nickname || u.uniqueId || u.displayId || 'Anônimo',
     foto: u.profilePictureUrl || img(u.profilePicture) || img(u.avatarThumb) || '',
     moderador: !!(d.userIdentity?.isModeratorOfAnchor || u.userIdentity?.isModeratorOfAnchor),
   };

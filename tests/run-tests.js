@@ -254,8 +254,8 @@ test('15. Funcionamento contínuo (6 horas simuladas, todos os mundos, eventos e
 // =================== EXTRAS ===================
 test('Extra: mensagens que não são votos são ignoradas', () => {
   const keys = ['1', '2', '3'];
-  eq(['1', ' 2 ', '3!', 'opção 2', 'opcao 3', '#1', '2️⃣'.replace('️⃣', '')].map((t) => parseChoice(t, keys)), ['1', '2', '3', '2', '3', '1', '2'], 'válidos');
-  eq(['4', '12', '1 2', 'oi', 'vou de 1 e 2', '', '0', 'um'].map((t) => parseChoice(t, keys)), [null, null, null, null, null, null, null, null], 'inválidos');
+  eq(['1', ' 2 ', '3!', 'opção 2', 'opcao 3', '#1', '2️⃣', '3⃣', '111', 'vou no 2', '1 🔥', 'dois', 'Três!', '１'].map((t) => parseChoice(t, keys)), ['1', '2', '3', '2', '3', '1', '2', '3', '1', '2', '1', '2', '3', '1'], 'válidos');
+  eq(['4', '12', '1 2', 'oi', 'vou de 1 e 2', '', '0', 'quatro', '@ana123 1'].map((t) => parseChoice(t, keys)), [null, null, null, null, null, null, null, null, null], 'inválidos');
 });
 
 test('Extra: enigma resolvido pelo chat dá pontos (primeiro ganha bônus)', () => {

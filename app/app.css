@@ -24,3 +24,7 @@ html, body { background: #000; overscroll-behavior: none; touch-action: manipula
 .mAvancado { margin-top: 12px; font-size: 14px; }
 .mAvancado summary { cursor: pointer; font-weight: 800; opacity: .8; }
 .mDica { margin-top: 10px; font-size: 12px; opacity: .65; text-align: center; }
+#liveBadge { position: fixed; top: max(8px, env(safe-area-inset-top)); left: 8px; right: 54px; z-index: 900; font: 800 12px Nunito, system-ui, sans-serif; color: #fff; pointer-events: none; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+#liveBadge.escondido { display: none; }
+#liveBadge .lbStatus, #liveBadge .lbMsg { background: rgba(0,0,0,.55); padding: 3px 8px; border-radius: 10px; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#liveBadge .lbMsg { font-weight: 700; opacity: .9; }

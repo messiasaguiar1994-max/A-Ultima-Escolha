@@ -1,10 +1,17 @@
 // VotingSystem.js — votação coletiva: 1 voto por pessoa por rodada, troca de voto substitui o anterior, sem duplicidade
+const WORDS = { um: '1', uma: '1', dois: '2', duas: '2', tres: '3', 'três': '3', quatro: '4' };
+/** Entende "1", "1️⃣", "111", "opção 2", "vou no 3", "dois"... Mensagens com números diferentes ("1 e 2") não contam. */
 export function parseChoice(text, keys) {
-  const t = String(text || '').normalize('NFKC').trim().toLowerCase()
-    .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, '').trim();
-  const m = t.match(/^(?:op[cç][aã]o|opc|op|alternativa|n[uú]mero|voto)?\s*#?\s*([1-9])\s*[!.?]*$/);
-  if (!m) return null;
-  return keys.includes(m[1]) ? m[1] : null;
+  const t = String(text || '').normalize('NFKC').toLowerCase()
+    .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{20E3}\u{200D}]/gu, ' ').replace(/\s+/g, ' ').trim();
+  if (!t) return null;
+  const word = t.replace(/^(?:op[cç][aã]o|opc|op|alternativa|n[uú]mero|voto)\s+/, '').replace(/[!.?,\s]+$/, '');
+  if (WORDS[word]) return keys.includes(WORDS[word]) ? WORDS[word] : null;
+  if (t.length > 30) return null;
+  const runs = t.match(/\d+/g);
+  if (!runs || runs.length !== 1 || !/^(\d)\1*$/.test(runs[0])) return null;
+  const d = runs[0][0];
+  return keys.includes(d) ? d : null;
 }
 
 export class VotingSystem {

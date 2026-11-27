@@ -1,12 +1,12 @@
 // config.js — configurações padrão (todas ajustáveis pelo painel administrativo)
 export const DEFAULT_CONFIG = {
-  configVersion: 2,
+  configVersion: 3,
   tiktokUsername: '',            // @ da conta que está ao vivo (sem o @)
   autoConnect: true,
   eulerApiKey: '',               // opcional: chave gratuita da Euler Stream se a conexão for bloqueada             // conectar automaticamente ao iniciar
   times: {                       // tempos em milissegundos
-    intro: 9000, predict: 12000, vote: 15000, fast: 10000, tiebreak: 8000, riddle: 25000,
-    reveal: 3500, consequence: 8000, event: 8000, defeat: 6000, victory: 15000, idle: 5000,
+    intro: 12000, predict: 20000, vote: 30000, fast: 12000, tiebreak: 12000, riddle: 40000,
+    reveal: 4000, consequence: 9000, event: 8000, defeat: 6000, victory: 15000, idle: 5000,
   },
   points: { vote: 10, streak: 5, prediction: 20, clue: 30, riddle: 25, riddleFirst: 15, challenge: 15 },
   maxOptions: 3,                 // 2, 3 ou 4 alternativas por votação
