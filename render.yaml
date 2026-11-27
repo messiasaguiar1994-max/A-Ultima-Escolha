@@ -1,0 +1,16 @@
+# Servidor de A Última Escolha no Render (plano grátis).
+# Ele só lê os comentários da live e manda para o aplicativo no celular.
+services:
+  - type: web
+    name: a-ultima-escolha
+    runtime: node
+    plan: free
+    buildCommand: cd servidor && npm install
+    startCommand: node servidor/server.js
+    healthCheckPath: /status
+    buildFilter:
+      paths:
+        - servidor/**
+    envVars:
+      - key: EULER_API_KEY
+        sync: false

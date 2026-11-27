@@ -1,0 +1,14 @@
+{
+  "name": "a-ultima-escolha-servidor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Servidor de A Última Escolha: lê a live do TikTok e repassa os comentários para o aplicativo",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "tiktok-live-connector": "2.5.0",
+    "ws": "^8.18.0"
+  }
+}

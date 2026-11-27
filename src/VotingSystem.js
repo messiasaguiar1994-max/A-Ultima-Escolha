@@ -1,0 +1,52 @@
+// VotingSystem.js — votação coletiva: 1 voto por pessoa por rodada, troca de voto substitui o anterior, sem duplicidade
+export function parseChoice(text, keys) {
+  const t = String(text || '').normalize('NFKC').trim().toLowerCase()
+    .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, '').trim();
+  const m = t.match(/^(?:op[cç][aã]o|opc|op|alternativa|n[uú]mero|voto)?\s*#?\s*([1-9])\s*[!.?]*$/);
+  if (!m) return null;
+  return keys.includes(m[1]) ? m[1] : null;
+}
+
+export class VotingSystem {
+  constructor() { this.round = null; }
+  /** options: [{key:'1',...}] */
+  open({ id, kind = 'vote', options, startsAt = Date.now(), endsAt, meta = {} }) {
+    this.round = { id, kind, options, keys: options.filter((o) => !o.locked).map((o) => o.key), startsAt, endsAt, open: true, votes: new Map(), order: [], meta, changes: 0, rejected: 0 };
+    return this.round;
+  }
+  get isOpen() { return !!this.round?.open; }
+  /** Retorna null se a mensagem não é voto válido; senão {choice, changed, prev, first} */
+  cast(user, text) {
+    const r = this.round;
+    if (!r || !r.open) return null;
+    const choice = parseChoice(text, r.keys);
+    if (!choice) { r.rejected++; return null; }
+    const prev = r.votes.get(user.id);
+    if (prev && prev.choice === choice) return { choice, changed: false, prev: choice, repeat: true };
+    r.votes.set(user.id, { choice, t: Date.now() });
+    r.order = r.order.filter((x) => x !== user.id); r.order.push(user.id);
+    if (r.order.length > 400) r.order.splice(0, r.order.length - 400);
+    if (prev) r.changes++;
+    return { choice, changed: !!prev, prev: prev?.choice || null, first: !prev };
+  }
+  counts() {
+    const c = {}; for (const k of this.round?.keys || []) c[k] = 0;
+    for (const v of this.round?.votes.values() || []) c[v.choice] = (c[v.choice] || 0) + 1;
+    return c;
+  }
+  get total() { return this.round?.votes.size || 0; }
+  close() {
+    const r = this.round; if (!r) return null;
+    r.open = false;
+    const counts = this.counts();
+    let max = 0; for (const k of r.keys) max = Math.max(max, counts[k]);
+    const winners = max > 0 ? r.keys.filter((k) => counts[k] === max) : [];
+    const byKey = {}; for (const k of r.keys) byKey[k] = [];
+    for (const [uid, v] of r.votes) byKey[v.choice].push(uid);
+    return { id: r.id, kind: r.kind, counts, total: r.votes.size, winners, byKey, voters: [...r.votes.keys()], changes: r.changes, rejected: r.rejected };
+  }
+  recentVoters(users, n = 12) {
+    const r = this.round; if (!r) return [];
+    return r.order.slice(-n).map((id) => { const u = users.get(id); const v = r.votes.get(id); return u && v ? { id, name: u.name, avatar: u.avatar, choice: v.choice } : null; }).filter(Boolean);
+  }
+}

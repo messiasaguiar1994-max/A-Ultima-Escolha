@@ -1,0 +1,6 @@
+{
+  "appId": "com.ultimaescolha.aovivo",
+  "appName": "A Última Escolha",
+  "webDir": "dist",
+  "android": { "allowMixedContent": true }
+}

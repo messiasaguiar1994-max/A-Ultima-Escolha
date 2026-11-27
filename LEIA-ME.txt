@@ -1,0 +1,139 @@
+=====================================================================
+   A ÚLTIMA ESCOLHA — Aventura interativa para TikTok LIVE
+   Passo a passo para quem nunca programou
+=====================================================================
+
+O QUE É
+-------
+Um jogo de aventura em 3D, na vertical (1080x1920), em que o CHAT decide
+o caminho do herói. A pessoa comenta 1, 2 ou 3 e a foto e o nome dela
+aparecem na tela com o voto. A maioria vence e o herói faz a escolha.
+
+Tem 8 mundos (Medieval, Terror, Sobrevivência, Futurista, Mistério,
+Fantasia, Pós-apocalíptico e Comédia), atributos (vida, energia, coragem,
+moedas, perigo, progresso), inventário com itens que liberam opções,
+ranking dos espectadores, previsões, enigmas, eventos surpresa,
+desafios especiais, chefe final, finais diferentes e resgate quando o
+herói "morre".
+
+IMPORTANTE: o jogo funciona só com COMENTÁRIOS. Nenhum texto na tela pede
+presentes (isso ajuda a evitar a restrição "solicitação artificial de
+presentes").
+
+
+APLICATIVO PARA CELULAR (APK) — jeito mais fácil
+------------------------------------------------
+O jogo inteiro roda dentro do celular. O servidor grátis no Render só lê
+os comentários da sua live e manda para o aplicativo.
+
+1. Render (uma vez só): https://dashboard.render.com > New > Blueprint >
+   escolha o repositório a-ultima-escolha > Apply. Espere ficar "Live".
+2. Baixe o APK no celular:
+   https://github.com/messiasaguiar1994-max/a-ultima-escolha/releases/latest
+   Toque em a-ultima-escolha.apk e instale (permita "fontes desconhecidas").
+3. Abra o app, digite o seu @ do TikTok e toque em "Conectar na live e
+   jogar". Para só ver o jogo, toque em "Testar sem live".
+4. Menu de novo: botão ☰ no canto ou 3 toques rápidos na tela.
+
+Para transmitir: no TikTok LIVE use "Compartilhar tela" (transmissão da
+tela do celular) com o aplicativo aberto.
+
+
+=== VERSÃO PARA PC ===
+
+PASSO 1 — Instalar o Node.js (só na primeira vez)
+--------------------------------------------------
+1. Entre em https://nodejs.org
+2. Baixe a versão "LTS" (botão verde) e instale clicando em "Avançar"
+   até terminar.
+
+
+PASSO 2 — Ligar o jogo
+----------------------
+1. Descompacte o arquivo .zip numa pasta (ex.: Documentos\a-ultima-escolha).
+2. Dê dois cliques em INICIAR.bat
+   - Vai abrir uma janela preta (é o servidor). NÃO FECHE durante a live.
+   - O PAINEL abre sozinho no navegador: http://localhost:3000/admin
+
+
+PASSO 3 — Testar sem live (recomendado)
+---------------------------------------
+1. No painel, em "3. Modo de Teste", marque "Simular espectadores fictícios".
+2. Clique em "Abrir" (ao lado do link da tela do jogo).
+3. Você vai ver espectadores falsos votando, cartões com avatar, barras,
+   ranking etc. Também dá para mandar uma mensagem de teste (ex.: "2").
+4. Desmarque o modo de teste antes de ir ao vivo.
+
+
+PASSO 4 — Colocar na live
+-------------------------
+OPÇÃO A — TikTok LIVE Studio (no PC)
+  1. Abra o LIVE Studio no modo vertical.
+  2. Adicione uma fonte de "Link" (ou navegador/página web) e cole:
+        http://localhost:3000
+     Ajuste para ocupar a tela inteira (1080 x 1920).
+  3. Se o LIVE Studio não tiver fonte de link: dê dois cliques em
+     ABRIR-TELA-DO-JOGO.bat (abre o jogo numa janela própria) e use
+     "Captura de janela" no LIVE Studio.
+
+OPÇÃO B — OBS / Restream
+  Fonte "Navegador" com o endereço http://localhost:3000, 1080 x 1920.
+
+Depois, no PAINEL:
+  1. Em "1. Conexão com a LIVE", escreva o @ da conta que está ao vivo
+     (sem o @) e clique em "Conectar".
+  2. A bolinha fica VERDE quando o chat estiver chegando.
+     Se ainda não estiver ao vivo, ele fica tentando sozinho a cada
+     poucos segundos — pode conectar antes e começar a live depois.
+
+
+PASSO 5 — Durante a live
+------------------------
+- O jogo roda sozinho: apresenta a cena, abre a votação, conta os votos,
+  mostra o vencedor, aplica a consequência e segue para a próxima cena.
+- Se ninguém votar, o "destino" escolhe e a aventura não para.
+- Empate = votação relâmpago só entre as opções empatadas.
+- Explique as regras falando: "Comentem 1, 2 ou 3 para decidir!"
+- Botões do painel: Pausar / Continuar / Pular fase / Nova aventura /
+  escolher mundo / limpar ranking / histórico de decisões.
+
+
+SE FICAR LENTO (PC sem placa de vídeo)
+--------------------------------------
+- No painel, "Gráficos": escolha "Leve" e clique em "Salvar".
+- O jogo também baixa a qualidade sozinho se perceber travamento.
+- O painel mostra o FPS da tela ("Telas abertas / FPS").
+
+
+SE O CHAT NÃO CONECTAR
+----------------------
+- Confira se a conta está AO VIVO e se o @ está certo.
+- A conexão usa uma biblioteca gratuita não oficial (tiktok-live-connector).
+  Às vezes o TikTok limita as consultas. Se aparecer erro repetido,
+  crie uma chave gratuita em https://www.eulerstream.com e cole no campo
+  "Chave Euler (opcional)" do painel, depois clique em Conectar.
+- Enquanto o chat estiver fora, o jogo continua rodando (sem travar).
+  Se quiser, marque "Se o chat cair, simular espectadores até reconectar".
+
+
+SALVAMENTO
+----------
+O progresso, o ranking e as configurações ficam na pasta "data".
+Se o PC desligar, ao abrir de novo o jogo continua de onde parou
+(se for no mesmo dia). Os registros de erro ficam na pasta "logs".
+
+
+ONDE MEXER (para quem quiser ampliar)
+-------------------------------------
+- Histórias:  src/content/worlds/*.js  (cada mundo é um arquivo)
+- Eventos:    src/content/events.js
+- Itens:      src/content/items.js
+- Cenários 3D: public/js/scene/Sets.js
+- Testes automáticos: abra um terminal na pasta e rode  npm test
+
+
+CRÉDITOS
+--------
+Modelos 3D: KayKit por Kay Lousberg (kaylousberg.com) — licença CC0
+(uso livre, inclusive comercial). Motor 3D: three.js (licença MIT).
+Fontes: Cinzel e Nunito (licença SIL Open Font).

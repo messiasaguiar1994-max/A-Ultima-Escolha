@@ -1,0 +1,32 @@
+<button id="btMenuJogo" aria-label="Menu">☰</button>
+<div id="menuApp">
+  <div class="mCaixa">
+    <div class="mTitulo">A Última Escolha</div>
+    <div class="mSub">Aventura ao vivo — o chat decide o caminho</div>
+    <label class="mRotulo" for="mUsuario">Seu @ do TikTok</label>
+    <input id="mUsuario" type="text" placeholder="@seuusuario" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <button id="mConectar" class="mBt mPrincipal">▶ Conectar na live e jogar</button>
+    <button id="mTestar" class="mBt">🧪 Testar sem live (espectadores simulados)</button>
+    <div id="mStatus" class="mStatus desconectado">Desconectado.</div>
+    <div id="mChat" class="mChat"></div>
+
+    <div class="mLinha">
+      <label>Mundo <select id="mMundo"></select></label>
+      <label>Gráficos <select id="mQualidade"><option value="leve">Leve</option><option value="medio">Médio</option><option value="alto">Alto</option></select></label>
+    </div>
+    <div class="mGrade">
+      <button id="mNova" class="mBt">🔄 Nova aventura</button>
+      <button id="mPausar" class="mBt">⏸ Pausar</button>
+      <button id="mPular" class="mBt">⏭ Pular fase</button>
+      <button id="mZerar" class="mBt">🗑 Zerar ranking</button>
+    </div>
+    <button id="mDesligar" class="mBt mDiscreto">Desligar live / teste</button>
+    <details class="mAvancado">
+      <summary>Avançado</summary>
+      <label class="mRotulo" for="mServidor">Endereço do servidor (Render)</label>
+      <input id="mServidor" type="url" placeholder="https://a-ultima-escolha.onrender.com" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </details>
+    <button id="mVoltar" class="mBt mVoltar">Voltar ao jogo</button>
+    <div class="mDica">Para abrir este menu de novo: toque no ☰ no canto ou toque 3 vezes rápido na tela.</div>
+  </div>
+</div>

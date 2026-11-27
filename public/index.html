@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Última Escolha — Aventura ao Vivo</title>
+<link rel="stylesheet" href="/css/game.css">
+<script type="importmap">{"imports":{"three":"/vendor/three/three.module.js","three/addons/":"/vendor/three/jsm/"}}</script>
+</head>
+<body>
+<div id="stage">
+  <canvas id="scene3d"></canvas>
+  <div id="sceneLabels"></div>
+
+  <!-- ÁREA SUPERIOR -->
+  <header id="hud" class="ui">
+    <div class="hud-top">
+      <div class="emblem"><div class="emblem-ring"></div><img id="worldEmblem" alt=""></div>
+      <div class="titles">
+        <div class="game-title">A Última Escolha</div>
+        <div class="world-chip"><span id="worldName">Reino de Valdoria</span><span class="dot">✦</span><span id="chapterName">Capítulo 1</span></div>
+      </div>
+      <div class="hud-right">
+        <div class="pill coins"><i class="ico ico-coin"></i><b id="coinsVal">0</b></div>
+        <div class="pill danger" id="dangerPill"><i class="ico ico-skull"></i><div class="mini"><div id="dangerFill"></div></div><span id="dangerLbl">Calmo</span></div>
+      </div>
+    </div>
+    <div class="bars">
+      <div class="stat" data-stat="life"><i class="ico ico-heart"></i><div class="bar"><div class="fill"></div><div class="ghost"></div><span class="val">100</span></div></div>
+      <div class="stat" data-stat="energy"><i class="ico ico-bolt"></i><div class="bar"><div class="fill"></div><div class="ghost"></div><span class="val">100</span></div></div>
+      <div class="stat" data-stat="courage"><i class="ico ico-flame"></i><div class="bar"><div class="fill"></div><div class="ghost"></div><span class="val">50</span></div></div>
+    </div>
+    <div class="journey"><i class="ico ico-compass"></i><div class="track"><div class="fill" id="progressFill"></div><div class="marker" id="progressMarker"></div></div><span id="progressLbl">Jornada 0%</span></div>
+  </header>
+
+  <!-- NARRAÇÃO -->
+  <section id="story" class="ui panel">
+    <div class="story-title" id="storyTitle"></div>
+    <div class="story-text" id="storyText"></div>
+  </section>
+
+  <!-- ÁREA DE VOTAÇÃO -->
+  <section id="vote" class="ui panel">
+    <div class="vote-head">
+      <div class="vote-kind" id="voteKind">VOTAÇÃO</div>
+      <div class="vote-q" id="voteQ"></div>
+      <div class="timer" id="timer"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="44"/><circle class="fg" id="timerArc" cx="50" cy="50" r="44"/></svg><b id="timerVal">30</b></div>
+    </div>
+    <div class="options" id="options"></div>
+    <div class="vote-foot"><span class="howto" id="howto">Comente o <b>número</b> da sua escolha</span><span class="total"><i class="ico ico-users"></i><b id="totalVotes">0</b> votos</span></div>
+  </section>
+
+  <!-- ÁREA DOS PARTICIPANTES -->
+  <section id="people" class="ui">
+    <div class="people-head"><span>Quem está decidindo</span><b id="peopleCount">0</b><em>participantes</em></div>
+    <div class="people-grid" id="peopleGrid"></div>
+  </section>
+
+  <!-- ÁREA INFERIOR -->
+  <footer id="bottom" class="ui">
+    <div class="rank panel">
+      <div class="panel-title"><i class="ico ico-crown"></i>Ranking da Live</div>
+      <ol id="rankList"></ol>
+    </div>
+    <div class="side">
+      <div class="inv panel">
+        <div class="panel-title"><i class="ico ico-bag"></i>Inventário</div>
+        <div class="slots" id="invSlots"></div>
+      </div>
+      <div class="ticker panel"><i class="ico ico-scroll"></i><span id="lastEvent">A aventura vai começar…</span></div>
+    </div>
+  </footer>
+
+  <div id="banner" class="ui"><div class="banner-inner"><div class="banner-sub" id="bannerSub"></div><div class="banner-main" id="bannerMain"></div></div></div>
+  <div id="toasts" class="ui"></div>
+  <div id="floaters" class="ui"></div>
+  <div id="curtain"></div>
+  <div id="netBadge" class="ui"></div>
+  <div id="loading"><div class="ld-title">A Última Escolha</div><div class="ld-bar"><div id="ldFill"></div></div><div class="ld-txt" id="ldTxt">Carregando o mundo…</div></div>
+</div>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".5" stop-color="#f2c14e"/><stop offset="1" stop-color="#a86b12"/></linearGradient>
+  </defs>
+</svg>
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>

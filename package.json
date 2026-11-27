@@ -1,0 +1,25 @@
+{
+  "name": "a-ultima-escolha",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A Última Escolha — aventura interativa para TikTok LIVE: aplicativo Android + versão para PC",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/run-tests.js",
+    "build": "node app/build.mjs"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@capacitor/android": "7.6.10",
+    "@capacitor/cli": "7.6.10",
+    "@capacitor/core": "7.6.10",
+    "tiktok-live-connector": "2.5.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "three": "0.170.0"
+  }
+}
