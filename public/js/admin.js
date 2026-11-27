@@ -32,7 +32,7 @@ $('btnHist').onclick = () => cmd('history');
 $('btnSaveCfg').onclick = () => {
   const times = {}; for (const k of Object.keys(TIMES)) times[k] = Math.round(+$('t_' + k).value * 1000);
   const points = {}; for (const k of Object.keys(POINTS)) points[k] = Math.round(+$('p_' + k).value);
-  cmd('config', { times, points, maxOptions: +$('cMaxOpt').value, challenges: $('cChallenges').checked, events: $('cEvents').checked, eventChance: +$('cEventChance').value / 100, predictions: $('cPredictions').checked, worldMode: $('cWorldMode').value, world: $('worldSel').value, quality: $('cQuality').value, sfx: $('cSfx').checked, autoStart: $('cAutoStart').checked, autoConnect: $('cAutoConnect').checked });
+  cmd('config', { times, points, maxOptions: +$('cMaxOpt').value, challenges: $('cChallenges').checked, events: $('cEvents').checked, eventChance: +$('cEventChance').value / 100, predictions: $('cPredictions').checked, worldMode: $('cWorldMode').value, world: $('worldSel').value, quality: $('cQuality').value, sfx: $('cSfx').checked, music: $('cMusic').checked, musicVolume: +$('cMusicVol').value / 100, autoStart: $('cAutoStart').checked, autoConnect: $('cAutoConnect').checked });
   $('cfgMsg').textContent = 'Salvo! (vale a partir da próxima rodada)'; setTimeout(() => ($('cfgMsg').textContent = ''), 3000);
 };
 
@@ -40,7 +40,7 @@ function fillConfig(c, worlds) {
   $('cfgTimes').innerHTML = Object.entries(TIMES).map(([k, l]) => `<label>${l} <input type="number" id="t_${k}" min="1" max="300" step="1" value="${Math.round((c.times[k] || 0) / 1000)}"></label>`).join('');
   $('cfgPoints').innerHTML = Object.entries(POINTS).map(([k, l]) => `<label>${l} <input type="number" id="p_${k}" min="0" max="1000" value="${c.points[k] ?? 0}"></label>`).join('');
   $('cMaxOpt').value = c.maxOptions; $('cChallenges').checked = c.challenges; $('cEvents').checked = c.events; $('cEventChance').value = Math.round(c.eventChance * 100);
-  $('cPredictions').checked = c.predictions; $('cWorldMode').value = c.worldMode; $('cQuality').value = c.quality; $('cSfx').checked = c.sfx; $('cAutoStart').checked = c.autoStart; $('cAutoConnect').checked = c.autoConnect;
+  $('cPredictions').checked = c.predictions; $('cWorldMode').value = c.worldMode; $('cQuality').value = c.quality; $('cSfx').checked = c.sfx; $('cMusic').checked = c.music !== false; $('cMusicVol').value = Math.round((c.musicVolume ?? 0.6) * 100); $('cAutoStart').checked = c.autoStart; $('cAutoConnect').checked = c.autoConnect;
   $('worldSel').innerHTML = worlds.map((w) => `<option value="${w.id}">${w.name} (${w.scenes} cenas)</option>`).join('');
   $('worldSel').value = c.world;
   $('ttUser').value = c.tiktokUsername || ''; $('apiKey').value = c.eulerApiKey || '';

@@ -5,6 +5,7 @@ import { Assets } from '../public/js/scene/Assets.js';
 import { UIManager } from '../public/js/ui/UIManager.js';
 import { AnimationManager } from '../public/js/ui/AnimationManager.js';
 import { SFX } from '../public/js/sfx.js';
+import { Music } from '../public/js/music.js';
 import { GameManager } from '../src/GameManager.js';
 import { DEFAULT_CONFIG, mergeConfig } from '../src/config.js';
 import { WORLDS, ITEMS, EVENTS, SHARED } from '../src/content/index.js';
@@ -32,7 +33,10 @@ class CanalLocal {
 }
 
 async function boot() {
-  const prefs = ler('prefs', { usuario: '', servidor: SERVIDOR_PADRAO, qualidade: 'medio', mundo: 'rotate', simUsuarios: 40 });
+  const prefs = ler('prefs', { usuario: '', servidor: SERVIDOR_PADRAO, qualidade: 'medio', mundo: 'rotate', simUsuarios: 40, musica: '0.55' });
+  if (prefs.musica === undefined) prefs.musica = '0.55';
+  const ligarMusica = () => { const v = +prefs.musica; Music.set(v > 0, v); };
+  document.addEventListener('pointerdown', () => { Music.unlock(); ligarMusica(); }, { once: true });
   if (!prefs.servidor) prefs.servidor = SERVIDOR_PADRAO;
   const net = new CanalLocal();
   const ui = new UIManager(net);
@@ -49,7 +53,7 @@ async function boot() {
   setTimeout(() => $('loading').classList.add('hide'), 300);
 
   let last = null;
-  net.on('hello', (m) => { dir.setCatalog(m.catalog); SFX.set(true); dir.apply(m.s, null); last = m.s; });
+  net.on('hello', (m) => { dir.setCatalog(m.catalog); SFX.set(true); ligarMusica(); dir.apply(m.s, null); last = m.s; });
   net.on('state', (m) => { dir.apply(m.s, last); last = m.s; });
   net.on('vote', (m) => dir.onVote(m));
   net.on('fx', (m) => dir.onFx(m));
@@ -104,6 +108,7 @@ async function boot() {
   function atualizarMenu() {
     $('mMundo').value = prefs.mundo || 'rotate';
     $('mQualidade').value = R.qualityName;
+    $('mMusica').value = String(prefs.musica);
     $('mPausar').textContent = game.paused ? '▶ Continuar' : '⏸ Pausar';
   }
   function mostrarChat() {
@@ -138,6 +143,7 @@ async function boot() {
     if (prefs.mundo !== 'rotate') { game.cfg.world = prefs.mundo; game.start(prefs.mundo); }
   };
   $('mQualidade').onchange = () => { prefs.qualidade = $('mQualidade').value; gravar('prefs', prefs); R.setQuality(prefs.qualidade); };
+  $('mMusica').onchange = () => { prefs.musica = $('mMusica').value; gravar('prefs', prefs); ligarMusica(); };
   $('btMenuJogo').onclick = (e) => { e.stopPropagation(); abrirMenu(); };
   // tocar 3 vezes rápido na tela abre o menu
   let toques = [];

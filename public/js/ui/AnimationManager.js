@@ -1,6 +1,7 @@
 // AnimationManager.js — o "diretor": transforma o estado do jogo em cenas 3D, animações do herói, câmera, efeitos e banners
 import * as THREE from 'three';
 import { SFX } from '../sfx.js';
+import { Music } from '../music.js';
 import { AvatarManager } from './AvatarManager.js';
 import { itemIcon, charPortrait } from '../scene/Thumbs.js';
 import { Assets } from '../scene/Assets.js';
@@ -32,6 +33,7 @@ export class AnimationManager {
 
   /** Aplica um estado completo vindo do servidor. */
   apply(s, prev) {
+    if (s) Music.update(s);
     this.state = s;
     this.ui.setStats(s.stats, !!prev);
     this.ui.setRanking(s.ranking || []);

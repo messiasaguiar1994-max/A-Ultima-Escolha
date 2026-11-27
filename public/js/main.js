@@ -5,6 +5,7 @@ import { Net } from './net.js';
 import { UIManager } from './ui/UIManager.js';
 import { AnimationManager } from './ui/AnimationManager.js';
 import { SFX } from './sfx.js';
+import { Music } from './music.js';
 
 const q = new URLSearchParams(location.search);
 const $ = (id) => document.getElementById(id);
@@ -26,13 +27,14 @@ async function boot() {
   const loop = () => { requestAnimationFrame(loop); R.frame(); dir.frame(); };
   loop();
   setTimeout(() => $('loading').classList.add('hide'), 300);
-  document.addEventListener('pointerdown', () => SFX.play('pop'), { once: true });
+  document.addEventListener('pointerdown', () => { SFX.play('pop'); Music.unlock(); }, { once: true });
 
   let last = null;
   net.on('hello', (m) => {
     dir.setCatalog(m.catalog || {});
     if (m.config?.quality && !q.get('q') && m.config.quality !== R.qualityName) R.setQuality(m.config.quality);
     SFX.set(m.config?.sfx !== false);
+    Music.set(m.config?.music !== false, m.config?.musicVolume ?? 0.6);
     dir.apply(m.s, null); last = m.s;
   });
   net.on('state', (m) => { dir.apply(m.s, last); last = m.s; });
@@ -41,6 +43,7 @@ async function boot() {
   net.on('config', (m) => {
     if (m.config.quality && !q.get('q') && m.config.quality !== R.qualityName) { R.setQuality(m.config.quality); localStorage.setItem('ue_quality', m.config.quality); }
     SFX.set(m.config.sfx !== false);
+    Music.set(m.config.music !== false, m.config.musicVolume ?? 0.6);
   });
   net.on('reload', () => location.reload());
   net.on('_close', () => ui.setNet('offline', 'Reconectando ao servidor…'));

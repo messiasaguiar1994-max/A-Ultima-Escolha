@@ -18,7 +18,10 @@ const PORT = Number(process.env.PORT || 3000);
 const log = new Logger(path.join(ROOT, 'logs'));
 const save = new SaveSystem(process.env.DATA_DIR || path.join(ROOT, 'data'), log);
 
-let config = mergeConfig(DEFAULT_CONFIG, save.load('config', {}));
+const savedConfig = save.load('config', {}) || {};
+// versão 2: votação mais curta (15 s) — troca os tempos antigos salvos pelos novos
+if ((savedConfig.configVersion || 1) < 2) { delete savedConfig.times; savedConfig.configVersion = 2; }
+let config = mergeConfig(DEFAULT_CONFIG, savedConfig);
 if (process.env.TIKTOK_USERNAME) config.tiktokUsername = process.env.TIKTOK_USERNAME;
 const ADMIN_KEY = process.env.ADMIN_KEY || '';
 
@@ -62,7 +65,7 @@ game.on('vote', (m) => sendGames({ t: 'vote', ...m }));
 game.on('fx', (m) => sendGames({ t: 'fx', ...m }));
 
 const catalog = { items: ITEMS, worlds: Object.fromEntries(WORLDS.map((w) => [w.id, { name: w.name, hero: w.hero }])) };
-function clientConfig() { return { quality: config.quality, sfx: config.sfx }; }
+function clientConfig() { return { quality: config.quality, sfx: config.sfx, music: config.music, musicVolume: config.musicVolume }; }
 function status() {
   return {
     chat: { status: tiktok.status, detail: tiktok.detail, username: tiktok.username || config.tiktokUsername, stats: tiktok.stats },
